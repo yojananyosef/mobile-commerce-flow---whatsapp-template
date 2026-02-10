@@ -7,7 +7,7 @@ export const STORE_CONFIG: StoreConfig = {
   description: "Llevamos lo mejor de la cocina artesanal directamente a tu puerta. Productos frescos, locales y de la más alta calidad.",
   logo: "https://picsum.photos/seed/food/200/200",
   primaryColor: "indigo-600", // Tailwind color name (must be compatible with bg- and text-)
-  whatsappNumber: "56987654321", // Change to client's number
+  whatsappNumber: "56930599095", // Change to client's number
   currency: "CLP",
   currencySymbol: "$",
   flowApiKey: import.meta.env.PUBLIC_FLOW_API_KEY,

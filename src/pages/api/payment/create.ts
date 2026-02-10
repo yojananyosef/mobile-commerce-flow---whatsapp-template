@@ -22,8 +22,8 @@ export const POST: APIRoute = async ({ request, url }) => {
     const body = await request.json();
     const { amount, email, orderId, subject, optional } = body;
 
-    const apiKey = import.meta.env.FLOW_API_KEY || process.env.FLOW_API_KEY;
-    const secretKey = import.meta.env.FLOW_SECRET_KEY || process.env.FLOW_SECRET_KEY;
+    const apiKey = import.meta.env.FLOW_API_KEY || process.env.FLOW_API_KEY || import.meta.env.PUBLIC_FLOW_API_KEY;
+    const secretKey = import.meta.env.FLOW_SECRET_KEY || process.env.FLOW_SECRET_KEY || import.meta.env.PUBLIC_FLOW_SECRET_KEY;
 
     if (!apiKey || !secretKey) {
       return new Response(JSON.stringify({ 

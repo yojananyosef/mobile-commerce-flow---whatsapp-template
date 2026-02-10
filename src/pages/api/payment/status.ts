@@ -24,8 +24,8 @@ export const POST: APIRoute = async ({ request }) => {
       return new Response(JSON.stringify({ message: 'Token no encontrado en el POST de Flow' }), { status: 400 });
     }
 
-    const apiKey = import.meta.env.FLOW_API_KEY || process.env.FLOW_API_KEY;
-    const secretKey = import.meta.env.FLOW_SECRET_KEY || process.env.FLOW_SECRET_KEY;
+    const apiKey = import.meta.env.FLOW_API_KEY || process.env.FLOW_API_KEY || import.meta.env.PUBLIC_FLOW_API_KEY;
+    const secretKey = import.meta.env.FLOW_SECRET_KEY || process.env.FLOW_SECRET_KEY || import.meta.env.PUBLIC_FLOW_SECRET_KEY;
 
     const params: Record<string, string> = {
       apiKey: apiKey.trim(),
