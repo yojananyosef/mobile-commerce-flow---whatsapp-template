@@ -1,46 +1,54 @@
-# Astro Starter Kit: Basics
+# Mobile Commerce Flow & WhatsApp Template 🚀
 
-```sh
-bun create astro@latest -- --template basics
-```
+Este proyecto es una plantilla de comercio móvil de alto rendimiento, diseñada con **Arquitectura Hexagonal (Screaming Architecture)** y principios **SOLID**, utilizando **Astro**, **React**, **Tailwind CSS v4** y **Bun**.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 🏗️ Arquitectura (Hexagonal)
 
-## 🚀 Project Structure
+El proyecto está organizado siguiendo los principios de Clean Architecture para asegurar que la lógica de negocio sea independiente de los detalles técnicos (como la API de pago o la UI).
 
-Inside of your Astro project, you'll see the following folders and files:
+-   **`src/core/domain`**: Contiene las entidades de negocio (como `Cart`) y la lógica pura que no depende de nada externo.
+-   **`src/core/application`**: Casos de uso (como `CheckoutUseCase`). Aquí reside la orquestación de la lógica de negocio.
+-   **`src/core/ports`**: Interfaces (contratos) que definen cómo el núcleo interactúa con el mundo exterior.
+-   **`src/infrastructure`**: Implementaciones concretas (Adapters) para servicios externos como Flow (pagos) y WhatsApp (notificaciones).
+-   **`src/ui`**: La capa de presentación con componentes React, hooks y estilos.
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## 🛠️ Tecnologías
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+-   **Astro**: Framework principal para un rendimiento excepcional y manejo de APIs.
+-   **React**: Biblioteca para la interfaz de usuario dinámica (Carrito, Checkout).
+-   **Bun**: Runtime de JavaScript increíblemente rápido para gestionar paquetes y scripts.
+-   **Tailwind CSS v4**: Motor de estilos de última generación para una UI moderna y fluida.
+-   **Flow API**: Integración real con entorno Sandbox para procesamiento de pagos.
 
-## 🧞 Commands
+## 🚀 Inicio Rápido
 
-All commands are run from the root of the project, from a terminal:
+1.  **Instalar dependencias:**
+    ```bash
+    bun install
+    ```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
+2.  **Configurar variables de entorno:**
+    Crea un archivo `.env` en la raíz con tus credenciales de Flow Sandbox:
+    ```env
+    FLOW_API_KEY=tu_api_key
+    FLOW_SECRET_KEY=tu_secret_key
+    ```
 
-## 👀 Want to learn more?
+3.  **Iniciar servidor de desarrollo:**
+    ```bash
+    bun dev
+    ```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## 📖 Guía para Desarrolladores
+
+### Agregar un nuevo Producto
+Edita el archivo [constants.tsx](file:///c:/Users/J/Desktop/mobile-commerce-flow-&-whatsapp-template/src/constants.tsx) y añade un nuevo objeto al array `PRODUCTS`.
+
+### Modificar el Flujo de Pago
+La lógica principal reside en [CheckoutUseCase.ts](file:///c:/Users/J/Desktop/mobile-commerce-flow-&-whatsapp-template/src/core/application/CheckoutUseCase.ts). Si necesitas cambiar cómo se procesa una orden, este es el lugar.
+
+### Personalización de Estilos
+Este proyecto utiliza Tailwind v4. Los estilos globales están en [index.css](file:///c:/Users/J/Desktop/mobile-commerce-flow-&-whatsapp-template/src/index.css) y la configuración en [tailwind.config.js](file:///c:/Users/J/Desktop/mobile-commerce-flow-&-whatsapp-template/tailwind.config.js).
+
+---
+Desarrollado con ❤️ para flujos de comercio modernos.
