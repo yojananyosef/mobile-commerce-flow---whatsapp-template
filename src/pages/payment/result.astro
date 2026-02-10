@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { PaymentResult } from '../../ui/components/PaymentResult';
+
+let flowData = null;
+let error = null;
+
+if (Astro.request.method === 'POST') {
+  try {
+    const formData = await Astro.request.formData();
+    const token = formData.get('token');
+
+    if (token) {
+      // Llamar a nuestra propia API interna para validar el estado
+      const origin = Astro.url.origin;
+      const response = await fetch(`${origin}/api/payment/status`, {
+        method: 'POST',
+        body: formData
+      });
+      flowData = await response.json();
+    }
+  } catch (e) {
+    console.error('Error procesando POST de Flow:', e);
+    error = e.message;
+  }
+}
+---
+
+<Layout title="Resultado del Pago">
+  <main class="min-h-screen flex items-center justify-center p-4">
+    <PaymentResult client:only="react" initialData={flowData} serverError={error} />
+  </main>
+</Layout>
