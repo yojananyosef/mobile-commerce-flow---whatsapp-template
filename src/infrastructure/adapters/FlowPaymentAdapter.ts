@@ -38,7 +38,7 @@ export class FlowPaymentAdapter implements IPaymentService {
 
   async createPayment(request: PaymentRequest): Promise<PaymentResponse> {
     // Usar URL absoluta para evitar problemas con fetch en algunos entornos
-    const apiUrl = window.location.origin + '/api/payment/create';
+    const apiUrl = window.location.origin + import.meta.env.BASE_URL + 'api/payment/create';
     
     const response = await fetch(apiUrl, {
       method: 'POST',
